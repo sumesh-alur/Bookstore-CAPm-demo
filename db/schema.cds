@@ -6,10 +6,14 @@ using {
 namespace project.db;
 
 entity Books : cuid, managed {
-    title   : String;
-    author  : Association to Authors;
-    Chapter : Composition of many Chapters
-                  on Chapter.book = $self;
+    title       : String;
+    author      : Association to Authors;
+    genre       : String;
+    publishedAt : Date;
+    pages       : Integer;
+    price       : Decimal(10, 2);
+    Chapter     : Composition of many Chapters
+                      on Chapter.book = $self;
 }
 
 entity Authors : cuid, managed {
